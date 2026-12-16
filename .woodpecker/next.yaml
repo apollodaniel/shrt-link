@@ -1,0 +1,11 @@
+# Equivalente a .github/workflows/next.yaml (lint em PR para develop).
+when:
+  - event: pull_request
+    branch: develop
+
+steps:
+  - name: lint
+    image: oven/bun:1.2.2
+    commands:
+      - bun install --frozen-lockfile
+      - bun lint
